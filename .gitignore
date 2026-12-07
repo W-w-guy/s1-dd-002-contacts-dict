@@ -1,0 +1,7 @@
+# 运行缓存与本地临时件
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+_*.log
+_dist/

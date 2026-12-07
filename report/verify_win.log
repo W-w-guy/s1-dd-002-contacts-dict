@@ -1,0 +1,30 @@
+# tools/verify.py @ win  (rc=0)
+[PASS] V01 AC1 字段数不少于 18 个（实测 22 个） 字段数 22 / 下限 18
+[PASS] V02 AC1 交付的 Markdown 里八项属性逐格非空（逐字段解析，空缺逐个报出） 解析 22 个字段 × 8 属性 = 176 格，缺字段 []，空缺 0 处 []
+[PASS] V03 AC1 交付的覆盖表（coverage.csv）8 类并集等于全部字段 解析到 8 类 / 并集 22 个 == 全部 22 个；逐类 {'K1': 6, 'K2': 2, 'K3': 3, 'K4': 3, 'K5': 2, 'K6': 3, 'K7': 2, 'K8': 1}
+[PASS] V04 AC1 反证：构造一条属性空缺，空缺扫描必须能报出来（判据有判别力） 构造空缺后命中下标 [2]（期望 [2]）
+[PASS] V05 AC2 交付的 Markdown 里手机号与微信身份标识（openid / unionid）敏感级恰为 L3 三字段实测 {'mobile': 'L3', 'wechat_openid': 'L3', 'wechat_unionid': 'L3'}；全表 L3 共 ['email', 'mobile', 'wechat_openid', 'wechat_unionid']
+[PASS] V06 AC2 交付文件写的脱敏形态 == 字面量期望 == 函数实测输出（三方逐字相同） 逐字段 md={'mobile': '`138****0001`（原文不入展示层）', 'wechat_openid': '`oX7aB2****wYz9`（原文不入展示层）', 'wechat_unionid': '`uN3kD8****aBc7`（原文不入展示层）', 'email': '`li***@example.invalid`（原文不入展示层）'} / func={'mobile': '138****0001', 'wechat_openid': 'oX7aB2****wYz9', 'wechat_unionid': 'uN3kD8****aBc7', 'email': 'li***@example.invalid'} / 不一致 无
+[PASS] V07 AC2 反证：非 L3 字段一律原样返回（不做过度的全表掩码） 非 L3 实测 {'name': '示例联系人A', 'job_title': '行政经理', 'company_id': '示例企业A', 'source_channel': '展会'}
+[PASS] V06b AC2 同一字段的「说明与示例」与「脱敏展示」两处写法都与实测一致（文档内不许两个值） 两处不一致 无
+[PASS] V08 AC2 每个 L3 字段**自己的小节**里都写出了脱敏形态（不是全篇任一处命中） 逐字段命中 {'mobile': True, 'wechat_openid': True, 'wechat_unionid': True, 'email': True}
+[PASS] V09 AC3 离职联系人不可被推荐（在册联系人必须可推荐，防一律拒绝） 离职 can_recommend=False / 在册 can_recommend=True
+[PASS] V10 AC3 离职联系人不可接收通知（在册且接受通知者必须可通知） 离职 can_notify=False / 在册 can_notify=True
+[PASS] V11 AC3 历史互动保留：条数与离职前相等、最近互动时间不清空 离职后 interaction_count=17（离职前 17）/ last_interaction_at=2026-03-05T15:20:00+08:00
+[PASS] V12 AC3 反证：在册但不接受通知者 can_notify=False（与离职是两条独立条件） 在册+不接受通知 can_notify=False
+[PASS] V13 AC3 反证：is_resigned 与 resigned_at 不一致必须报脏数据（两个分支各自构造输入） 缺 resigned_at -> ['is_resigned=True 但缺少 resigned_at'] / 多余 resigned_at -> ['resigned_at 非空但 is_resigned=False'] / 一致 -> []
+[PASS] V13b 唯一性：同企业同手机号判冲突（返 False 且给出冲突行） 同企业同号 -> ok=False 冲突 1 行
+[PASS] V13c 唯一性：不同企业同手机号允许（企业维度必须参与判定） 跨企业同号 -> ok=True
+[PASS] V13d 唯一性：同企业不同手机号允许 同企业异号 -> ok=True
+[PASS] V13e 唯一性：软删除行不参与判定（已删记录不挡新录入） 软删除同号 -> ok=True（行含 deleted_at）
+[PASS] V11b AC3 补强：条数与离职前不等时 history_kept 必须返 False（数据要能区分两条分支） before=18 -> False / before=17 -> True
+[PASS] V14 CSV / Markdown / 引擎三份字段集合与敏感级逐行一致（三份同源） CSV 22 行 / md 22 个 / 引擎 22 个；敏感级不一致 无
+[PASS] V15 xlsx 版已生成且体积 > 4000 字节（三条工作表：字段字典 / 公共列 / 敏感级对照） xlsx 9407 字节
+[PASS] V16 公共列 7 个单列一节，未混入业务字段（业务字段仍为 22 个） 公共列 7 个：['id', 'org_id', 'site_id', 'created_at', 'created_by', 'updated_at', 'deleted_at']
+[PASS] V17 AC3 规则说明文档写出三条离职规则（逐条命中，不是只写一个「离职」） 命中 3/3：['离职联系人不可被推荐', '离职联系人不可接收通知', '历史互动保留']
+[PASS] V18 AC3 规则说明文档不含与实现相反的表述（历史互动保留，不清空） 文档含『清空』表述：否
+[PASS] V19 AC3 规则说明文档写明「每条都配在册正向对照」这一防误判依据 文档含『正向对照』：是
+
+SUMMARY 25/25 PASS
+
+scanned=34 hits=0

@@ -1,0 +1,149 @@
+{
+ "pid": 2333,
+ "code": "S1-DD-002",
+ "title": "联系人对象字段字典初稿（22 字段 8 属性 + 唯一性与离职规则）",
+ "engine_rel": "pkg/engine.py",
+ "render_rel": "pkg/render.py",
+ "extras": "extras",
+ "csv": "contacts_fields.csv",
+ "coverage_csv": "coverage.csv",
+ "md": "contacts_fields.md",
+ "id_col": "field",
+ "cols": [
+  "field",
+  "cn",
+  "type",
+  "required",
+  "values",
+  "source",
+  "level",
+  "note",
+  "cat",
+  "attrs_complete"
+ ],
+ "scale": "22 个业务字段 / 8 个覆盖类 / 8 项属性逐格非空 / CSV 22 行 10 列 / 公共列 7 个 / 唯一性与离职规则各 1 份说明",
+ "intro": "联系人对象字段字典。每个字段八项属性齐全；手机号与微信身份标识（openid / unionid）标 L3 并给出脱敏展示格式；另附同企业内手机号唯一约束与离职三规则（不可推荐、不可通知、历史互动保留）。",
+ "nondeterministic_note": "本单无随机量与时间依赖；脱敏示例为固定字面量，同一份输入重复生成逐字节相同。",
+ "rules": [
+  "敏感级按四级标：L1 公开/系统标识；L2 内部可见（姓名、职务、部门、决策人、偏好）；L3 可直接识别个人的联系方式（手机号、openid、unionid、邮箱）；L4 敏感商业信息（本单无）。",
+  "手机号入库加密并存哈希（哈希用于撞单匹配），界面脱敏展示为 前 3 位 + **** + 后 4 位。",
+  "wechat_openid 与 wechat_unionid 界面脱敏展示为 前 6 位 + **** + 后 4 位。",
+  "邮箱脱敏为 本地部分前 2 位 + *** + @ + 域名；本地部分不足 2 位时取 1 位。",
+  "非 L3 字段一律不脱敏，原样展示——过度掩码会让人无法核对。",
+  "同一 org 内「企业 + 手机号」唯一；换企业可重复，同企业不同手机号可共存；软删除行不参与唯一性判定。",
+  "离职联系人（is_resigned=true）不可被推荐、不可接收任何通知；历史互动（first/last_interaction_at、interaction_count）保留，离职后不再增加。",
+  "is_resigned 与 resigned_at 必须同真假，两者不一致视为脏数据。",
+  "公共列 id/org_id/site_id/created_at/created_by/updated_at/deleted_at 单列一节，不混进业务字段计数。"
+ ],
+ "deliverables": [
+  [
+   "docs/contacts_fields.xlsx",
+   "联系人字段字典（「字段字典」页 22 行 8 属性 +「公共列」页 +「敏感级对照」页）"
+  ],
+  [
+   "docs/contacts_fields.md",
+   "同一份字典的 Markdown 版（与 xlsx 同源生成，内容逐格一致）"
+  ],
+  [
+   "docs/contacts_fields.csv",
+   "CSV 版（22 行 10 列，便于脚本比对）"
+  ],
+  [
+   "docs/coverage.csv",
+   "8 类覆盖对照表（每类列出字段，并集 = 全部字段）"
+  ],
+  [
+   "docs/unique_and_resign_rules.md",
+   "唯一性约束说明 + 离职三规则说明（各带正反例）"
+  ]
+ ],
+ "mutations": [
+  [
+   "M1 手机号脱敏少一位（改成前 3 后 3）",
+   "    if field == \"mobile\":\n        return s[:3] + \"****\" + s[-4:] if len(s) >= 7 else \"*\" * len(s)",
+   "    if field == \"mobile\":\n        return s[:3] + \"****\" + s[-3:] if len(s) >= 6 else \"*\" * len(s)"
+  ],
+  [
+   "M2 openid 脱敏只保留前 4 位",
+   "        return s[:6] + \"****\" + s[-4:] if len(s) >= 10 else \"*\" * len(s)",
+   "        return s[:4] + \"****\" + s[-4:] if len(s) >= 8 else \"*\" * len(s)"
+  ],
+  [
+   "M3 L3 字段清单漏掉 email（邮箱不再脱敏）",
+   "L3_FIELDS = [\"mobile\", \"wechat_openid\", \"wechat_unionid\", \"email\"]",
+   "L3_FIELDS = [\"mobile\", \"wechat_openid\", \"wechat_unionid\"]"
+  ],
+  [
+   "M4 唯一性忽略企业维度（同手机号跨企业也算冲突）",
+   "        if r.get(\"company_id\") != cand.get(\"company_id\"):\n            continue",
+   "        if False:\n            continue"
+  ],
+  [
+   "M5 唯一性把软删除行也算进去",
+   "        if r.get(\"deleted_at\"):\n            continue",
+   "        if False:\n            continue"
+  ],
+  [
+   "M6 离职联系人仍可推荐",
+   "    return not bool(contact.get(\"is_resigned\"))",
+   "    return True"
+  ],
+  [
+   "M7 history_kept 不检查条数（恒真）",
+   "    if before_count is not None:\n        return n == before_count",
+   "    if False:\n        return n == before_count"
+  ],
+  [
+   "M8 is_resigned 与 resigned_at 不同步也不报错",
+   "    if r and not d:\n        return [\"is_resigned=True 但缺少 resigned_at\"]",
+   "    if False:\n        return [\"is_resigned=True 但缺少 resigned_at\"]"
+  ],
+  [
+   "M9 resigned_at 有值但 is_resigned=False 不报脏数据（第二个分支）",
+   "    if not r and d:\n        return [\"resigned_at 非空但 is_resigned=False\"]",
+   "    if False:\n        return [\"resigned_at 非空但 is_resigned=False\"]"
+  ]
+ ],
+ "acs": [
+  [
+   "AC1",
+   "字段不少于 18 个，属性完整",
+   "字段不少于 18 个，属性完整 —— 22 个业务字段，8 项属性逐格非空（空 0 处），覆盖 8 类且并集等于全部字段",
+   "python tools/verify.py（看 V01 / V02 / V03）",
+   [
+    "[PASS] V01",
+    "[PASS] V02",
+    "[PASS] V03",
+    "[FAIL] V01",
+    "[FAIL] V02"
+   ]
+  ],
+  [
+   "AC2",
+   "手机号与微信身份标识标为 L3，并写明脱敏展示格式",
+   "手机号与微信身份标识标为 L3，并写明脱敏展示格式 —— mobile / wechat_openid / wechat_unionid / email 四字段敏感级恰为 L3；脱敏函数实测 138****0001、oX7aB2****wYz9、uN3kD8****aBc7，与字典「说明与示例」列逐字相同；非 L3 字段原样返回（反证）",
+   "python tools/verify.py（看 V05 / V06 / V07）",
+   [
+    "[PASS] V05",
+    "[PASS] V06",
+    "[PASS] V07",
+    "[FAIL] V05",
+    "[FAIL] V06"
+   ]
+  ],
+  [
+   "AC3",
+   "离职规则说明：离职联系人不可被推荐、不可接收通知，历史互动保留",
+   "离职规则说明：离职联系人不可被推荐、不可接收通知，历史互动保留 —— 三条各自断言（can_recommend=False / can_notify=False / interaction_count 与离职前相等），并各配在册联系人正向对照，防「一律拒绝」同时满足前两条",
+   "python tools/verify.py（看 V09 / V10 / V11 / V12）",
+   [
+    "[PASS] V09",
+    "[PASS] V10",
+    "[PASS] V11",
+    "[PASS] V12",
+    "[FAIL] V09"
+   ]
+  ]
+ ],
+ "fiction": "全部字段示例均为虚构：企业名以「示例企业A」开头，人名为「示例联系人A」形式，手机号写掩码形态，openid/unionid 为固定前缀加编号的虚构串，不出现任何真实个人信息或企业信息。"
+}

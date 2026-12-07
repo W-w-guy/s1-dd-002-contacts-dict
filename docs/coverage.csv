@@ -1,0 +1,9 @@
+category_id,category,example_ids
+K1,身份识别,contact_id name mobile wechat_openid wechat_unionid email
+K2,组织归属,company_id owner_staff_id
+K3,决策信息,job_title department is_decision_maker
+K4,认证状态,is_membership_verified verify_method verified_at
+K5,联络偏好,preferred_contact accept_event_notice
+K6,互动历史,last_interaction_at first_interaction_at interaction_count
+K7,离职状态,is_resigned resigned_at
+K8,来源渠道,source_channel

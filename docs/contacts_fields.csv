@@ -1,0 +1,23 @@
+field,cn,type,required,values,source,level,note,cat,attrs_complete
+contact_id,联系人ID,UUID,是,系统生成,系统,L1,主键，全局唯一。示例 8f14e45f-…-4b1c,K1,True
+name,姓名,string(2-30),是,中文/英文,用户输入或企业微信同步,L2,联系人姓名。示例 示例联系人A,K1,True
+company_id,所属企业,UUID,是,引用企业表,用户输入,L1,一个联系人只属于一家企业。示例 企业-示例企业A,K2,True
+job_title,职务,string(0-40),否,自由文本,用户输入,L2,如 行政经理。示例 行政经理,K3,True
+department,部门,string(0-40),否,自由文本,用户输入,L2,如 行政部。示例 行政部,K3,True
+is_decision_maker,是否决策人,boolean,是,true/false,用户勾选,L2,影响跟进优先级。示例 false,K3,True
+mobile,手机号,string(11),否,大陆手机号,用户输入,L3,入库加密并存哈希；界面脱敏展示。示例 138****0001,K1,True
+wechat_openid,微信身份标识 openid,string(28-32),否,微信 openid,小程序授权,L3,同一应用内唯一；界面脱敏展示。示例 oX7aB2****wYz9,K1,True
+wechat_unionid,微信身份标识 unionid,string(28-32),否,微信 unionid,小程序授权,L3,同一开放平台下唯一；界面脱敏展示。示例 uN3kD8****aBc7,K1,True
+email,邮箱,string(0-120),否,邮箱格式,用户输入,L3,用于发通知；界面部分掩码。示例 li***@example.invalid,K1,True
+is_membership_verified,会员身份是否已认证,boolean,是,true/false,认证流程写入,L1,默认 false。示例 true,K4,True
+verify_method,认证方式,enum,否,营业执照/对公打款/人工审核,认证流程写入,L1,认证通过后写入。示例 营业执照,K4,True
+verified_at,认证时间,timestamptz,否,ISO 8601,认证流程写入,L1,认证通过时刻。示例 2026-03-02T10:00:00+08:00,K4,True
+preferred_contact,偏好的联系方式,enum,是,电话/微信/邮箱,用户选择,L2,默认 电话。示例 微信,K5,True
+accept_event_notice,是否接受活动通知,boolean,是,true/false,用户选择,L2,默认 true。示例 true,K5,True
+owner_staff_id,负责员工,UUID,否,引用员工表,分配或转派写入,L1,当前负责的招商顾问。示例 员工-示例顾问A,K2,True
+last_interaction_at,最近互动时间,timestamptz,否,ISO 8601,互动写入时更新,L1,离职后保留。示例 2026-03-05T15:20:00+08:00,K6,True
+first_interaction_at,首次互动时间,timestamptz,否,ISO 8601,首次互动写入,L1,离职后保留。示例 2026-01-08T09:30:00+08:00,K6,True
+interaction_count,历史互动次数,integer,是,≥0,每次互动累加,L1,离职后保留、不再增加。示例 17,K6,True
+is_resigned,离职标记,boolean,是,true/false,用户或同步写入,L2,true 时不可推荐、不可接收通知。示例 false,K7,True
+resigned_at,离职日期,date,否,YYYY-MM-DD,标记离职时写入,L2,与 is_resigned 同真假。示例 2026-02-20,K7,True
+source_channel,来源渠道,enum,是,官网/小程序/展会/转介绍/其他,用户选择,L1,示例 展会,K8,True
