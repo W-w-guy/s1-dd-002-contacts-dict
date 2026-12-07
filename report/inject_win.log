@@ -1,14 +1,15 @@
 # tools/inject.py @ win  (rc=0)
-[ OK ] 原件必须全绿 rc=0 SUMMARY 25/25 PASS
-[CAUGHT] I01 [AC1] Markdown 里某个字段的属性被抹空（属性完整性断言必须红） -> 测试正确地变红了 SUMMARY 24/25 PASS
-[CAUGHT] I02 [AC1] Markdown 里字段名被改成不存在的名字（与 CSV/引擎对不上） -> 测试正确地变红了 SUMMARY 19/25 PASS
-[CAUGHT] I03 [AC2] Markdown 里手机号脱敏形态被改坏（正文与函数不再一致） -> 测试正确地变红了 SUMMARY 24/25 PASS
-[CAUGHT] I04 [AC2] Markdown 里 openid 脱敏形态被改坏 -> 测试正确地变红了 SUMMARY 24/25 PASS
-[CAUGHT] I05 [AC2] Markdown 删掉「脱敏展示」这一行的标注（表单里看不出该脱敏） -> 测试正确地变红了 SUMMARY 22/25 PASS
-[CAUGHT] I06 [AC1] CSV 里某字段敏感级被篡改（L2 冒充 L1） -> 测试正确地变红了 SUMMARY 24/25 PASS
-[CAUGHT] I07 [AC1] CSV 里手机号一行被删（行数与引擎定义不再相等） -> 测试正确地变红了 SUMMARY 24/25 PASS
-[CAUGHT] I08 [AC3] 离职规则说明里第 3 条被改成「历史互动清空」（与实现相反） -> 测试正确地变红了 SUMMARY 23/25 PASS
-[CAUGHT] I09 [AC3] 离职规则说明里「在册正向对照」那句被删（防一律拒绝的依据没了） -> 测试正确地变红了 SUMMARY 24/25 PASS
-[CAUGHT] I10 [AC1] 覆盖表里某一类的字段清单被清空（并集不再等于全部字段） -> 测试正确地变红了 SUMMARY 24/25 PASS
+[ OK ] 原件必须全绿 rc=0 SUMMARY 26/26 PASS
+[CAUGHT] I01 [AC1] Markdown 里某个字段的属性被抹空（属性完整性断言必须红） -> 测试正确地变红了 SUMMARY 25/26 PASS
+[CAUGHT] I02 [AC1] Markdown 里字段名被改成不存在的名字（与 CSV/引擎对不上） -> 测试正确地变红了 SUMMARY 20/26 PASS
+[CAUGHT] I03 [AC2] Markdown 里手机号脱敏形态被改坏（正文与函数不再一致） -> 测试正确地变红了 SUMMARY 25/26 PASS
+[CAUGHT] I04 [AC2] Markdown 里 openid 脱敏形态被改坏 -> 测试正确地变红了 SUMMARY 25/26 PASS
+[CAUGHT] I05 [AC2] Markdown 删掉「脱敏展示」这一行的标注（表单里看不出该脱敏） -> 测试正确地变红了 SUMMARY 23/26 PASS
+[CAUGHT] I06 [AC1] CSV 里某字段敏感级被篡改（L2 冒充 L1） -> 测试正确地变红了 SUMMARY 25/26 PASS
+[CAUGHT] I07 [AC1] CSV 里手机号一行被删（行数与引擎定义不再相等） -> 测试正确地变红了 SUMMARY 25/26 PASS
+[CAUGHT] I08 [AC3] 离职规则说明里第 3 条被改成「历史互动清空」（与实现相反） -> 测试正确地变红了 SUMMARY 24/26 PASS
+[CAUGHT] I09 [AC3] 离职规则说明里「在册正向对照」那句被删（防一律拒绝的依据没了） -> 测试正确地变红了 SUMMARY 25/26 PASS
+[CAUGHT] I10 [AC1] 覆盖表里某一类的字段清单被清空（并集不再等于全部字段） -> 测试正确地变红了 SUMMARY 25/26 PASS
+[CAUGHT] I11 [AC1] 把一份交付 CSV 的换行改成 CRLF（跨平台校验和必须红） -> 测试正确地变红了 SUMMARY 25/26 PASS
 交付树只读校验：OK 未改动
-INJECT PASS（抓到 10/10，未抓 0，注入失效 0）
+INJECT PASS（抓到 11/11，未抓 0，注入失效 0）

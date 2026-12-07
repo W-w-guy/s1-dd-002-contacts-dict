@@ -1,0 +1,21 @@
+=== Ubuntu Ubuntu 24.04.5 LTS | Python 3.12.3 ===
+commit: 0db6744 S1-DD-002 contacts field dictionary: 22 fields x 8 attrs, L3 masking, uniqueness & resignation rules
+
+--- sha256sum -c (clone 后) ---
+tools/verify.py: OK
+不一致: 0
+
+--- 重跑 tools/gen.py 后 ---
+不一致: 0
+
+--- verify ---
+SUMMARY 26/26 PASS
+--- pytest ---
+23 passed in 0.25s
+--- mutate ---
+MUTATION PASS（9/9 被抓到）
+--- inject ---
+交付树只读校验：OK 未改动
+INJECT PASS（抓到 11/11，未抓 0，注入失效 0）
+--- pii ---
+scanned=35 hits=0

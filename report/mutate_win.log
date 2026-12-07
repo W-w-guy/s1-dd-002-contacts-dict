@@ -1,12 +1,12 @@
 # tools/mutate.py @ win  (rc=0)
 [OK] 原件必须全绿 rc=0
-[ OK ] M1 手机号脱敏少一位（改成前 3 后 3） -> 被抓到 ['SUMMARY 22/25 PASS']
-[ OK ] M2 openid 脱敏只保留前 4 位 -> 被抓到 ['SUMMARY 22/25 PASS']
-[ OK ] M3 L3 字段清单漏掉 email（邮箱不再脱敏） -> 被抓到 ['SUMMARY 24/25 PASS']
-[ OK ] M4 唯一性忽略企业维度（同手机号跨企业也算冲突） -> 被抓到 ['SUMMARY 24/25 PASS']
-[ OK ] M5 唯一性把软删除行也算进去 -> 被抓到 ['SUMMARY 24/25 PASS']
-[ OK ] M6 离职联系人仍可推荐 -> 被抓到 ['SUMMARY 24/25 PASS']
-[ OK ] M7 history_kept 不检查条数（恒真） -> 被抓到 ['SUMMARY 24/25 PASS']
-[ OK ] M8 is_resigned 与 resigned_at 不同步也不报错 -> 被抓到 ['SUMMARY 24/25 PASS']
-[ OK ] M9 resigned_at 有值但 is_resigned=False 不报脏数据（第二个分支） -> 被抓到 ['SUMMARY 24/25 PASS']
+[ OK ] M1 手机号脱敏少一位（改成前 3 后 3） -> 被抓到 ['SUMMARY 22/26 PASS']
+[ OK ] M2 openid 脱敏只保留前 4 位 -> 被抓到 ['SUMMARY 22/26 PASS']
+[ OK ] M3 L3 字段清单漏掉 email（邮箱不再脱敏） -> 被抓到 ['SUMMARY 24/26 PASS']
+[ OK ] M4 唯一性忽略企业维度（同手机号跨企业也算冲突） -> 被抓到 ['SUMMARY 24/26 PASS']
+[ OK ] M5 唯一性把软删除行也算进去 -> 被抓到 ['SUMMARY 24/26 PASS']
+[ OK ] M6 离职联系人仍可推荐 -> 被抓到 ['SUMMARY 24/26 PASS']
+[ OK ] M7 history_kept 不检查条数（恒真） -> 被抓到 ['SUMMARY 24/26 PASS']
+[ OK ] M8 is_resigned 与 resigned_at 不同步也不报错 -> 被抓到 ['SUMMARY 24/26 PASS']
+[ OK ] M9 resigned_at 有值但 is_resigned=False 不报脏数据（第二个分支） -> 被抓到 ['SUMMARY 24/26 PASS']
 MUTATION PASS（9/9 被抓到）
